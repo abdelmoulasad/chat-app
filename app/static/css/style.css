@@ -1,0 +1,290 @@
+/* ==========================================================
+   Feuille de style : design simple, responsive (mobile d'abord)
+   ========================================================== */
+
+/* ----- Variables : les couleurs sont définies une seule fois ----- */
+:root {
+  --primaire: #2563eb;
+  --primaire-fonce: #1d4ed8;
+  --fond: #f3f4f6;
+  --carte: #ffffff;
+  --texte: #111827;
+  --gris: #6b7280;
+  --bordure: #e5e7eb;
+  --erreur: #b91c1c;
+  --erreur-fond: #fee2e2;
+  --succes: #15803d;
+  --succes-fond: #dcfce7;
+  --rayon: 10px;
+}
+
+/* box-sizing : la largeur inclut le padding (plus simple à calculer) */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Garantit que l'attribut HTML "hidden" cache bien l'élément */
+[hidden] { display: none !important; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.4;
+}
+
+h1, h2 { margin: 0; }
+
+/* ----- Boutons ----- */
+.bouton {
+  background: var(--primaire);
+  color: #fff;
+  border: none;
+  border-radius: var(--rayon);
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.bouton:hover:not(:disabled) { background: var(--primaire-fonce); }
+.bouton:disabled { opacity: 0.5; cursor: not-allowed; }
+.bouton.secondaire {
+  background: transparent;
+  color: var(--gris);
+  border: 1px solid var(--bordure);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+}
+.bouton.secondaire:hover { background: var(--fond); }
+
+/* ----- Champs de saisie ----- */
+/* 16px minimum : sinon le navigateur iPhone zoome automatiquement sur le champ */
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: #fff;
+}
+input:focus { outline: 2px solid var(--primaire); outline-offset: 1px; }
+
+/* =========================================================
+   PAGE DE CONNEXION
+   ========================================================= */
+.page-auth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.carte-auth {
+  width: 100%;
+  max-width: 400px;
+  background: var(--carte);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+.carte-auth h1 { text-align: center; font-size: 1.5rem; margin-bottom: 1rem; }
+
+.onglets { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.onglet {
+  flex: 1;
+  padding: 0.6rem;
+  font-size: 1rem;
+  background: var(--fond);
+  border: none;
+  border-radius: var(--rayon);
+  cursor: pointer;
+  color: var(--gris);
+}
+.onglet.actif { background: var(--primaire); color: #fff; }
+
+.formulaire { display: flex; flex-direction: column; gap: 0.4rem; }
+.formulaire label { font-weight: 600; margin-top: 0.4rem; }
+.formulaire small { color: var(--gris); }
+.formulaire .bouton { margin-top: 1rem; }
+
+.message { padding: 0.6rem 0.8rem; border-radius: var(--rayon); margin: 0 0 1rem; }
+.message.erreur { background: var(--erreur-fond); color: var(--erreur); }
+.message.succes { background: var(--succes-fond); color: var(--succes); }
+
+/* =========================================================
+   PAGE DE CHAT : 2 colonnes (menu | messages)
+   ========================================================= */
+.app {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  height: 100vh;
+  height: 100dvh; /* "dvh" tient compte de la barre d'adresse mobile */
+}
+
+/* ----- Colonne de gauche ----- */
+.sidebar {
+  background: var(--carte);
+  border-right: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.profil {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--bordure);
+}
+.profil small { display: block; color: var(--succes); }
+
+.bloc { padding: 1rem; }
+.bloc h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gris);
+  margin-bottom: 0.5rem;
+}
+
+.liste { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+
+.salon {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  overflow-wrap: anywhere; /* un nom très long ne casse pas la mise en page */
+}
+.salon:hover { background: var(--fond); }
+.salon.actif { background: #dbeafe; color: var(--primaire-fonce); font-weight: 600; }
+
+.form-salon { display: flex; gap: 0.4rem; }
+
+.utilisateur { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.2rem; }
+.pastille { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+
+/* ----- Zone principale ----- */
+.principal { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.entete-salon {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete-salon h1 { font-size: 1.1rem; flex: 1; overflow-wrap: anywhere; }
+
+.statut { font-size: 0.85rem; white-space: nowrap; }
+.statut.connecte { color: var(--succes); }
+.statut.connexion, .statut.reconnexion { color: #b45309; }
+.statut.deconnecte { color: var(--erreur); }
+
+.bandeau-erreur {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--erreur-fond);
+  color: var(--erreur);
+}
+
+/* ----- Messages ----- */
+.messages {
+  flex: 1;
+  min-height: 0;        /* indispensable pour que overflow fonctionne dans un flex */
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.message-chat {
+  max-width: 75%;
+  align-self: flex-start;       /* messages des autres : à gauche */
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+}
+.message-chat.moi {
+  align-self: flex-end;         /* mes messages : à droite */
+  background: var(--primaire);
+  border-color: var(--primaire);
+  color: #fff;
+}
+.message-chat header { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.75rem; }
+.message-chat .auteur { font-weight: 700; }
+.message-chat time { opacity: 0.7; }
+.message-chat .texte {
+  margin: 0.15rem 0 0;
+  white-space: pre-wrap;        /* conserve les retours à la ligne */
+  overflow-wrap: anywhere;      /* coupe les mots trop longs */
+}
+
+/* ----- Indicateur d'écriture et formulaire d'envoi ----- */
+.ecriture {
+  margin: 0;
+  padding: 0 1rem;
+  min-height: 1.5rem;           /* réserve la place : la page ne "saute" pas */
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--gris);
+}
+
+.form-message {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--carte);
+  border-top: 1px solid var(--bordure);
+}
+
+/* =========================================================
+   RESPONSIVE : écrans de moins de 720 px (téléphones)
+   ========================================================= */
+.bouton-menu {
+  display: none;                /* caché sur ordinateur */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+}
+.voile { display: none; }
+
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; }  /* une seule colonne */
+
+  /* Le menu devient un panneau qui glisse depuis la gauche */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 80%;
+    max-width: 300px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 20;
+  }
+  .menu-ouvert .sidebar { transform: none; }
+
+  .voile {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+  }
+  .menu-ouvert .voile { display: block; }
+
+  .bouton-menu { display: inline-block; }
+  .message-chat { max-width: 90%; }
+}

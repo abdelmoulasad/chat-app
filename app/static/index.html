@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport : indispensable pour que la page soit responsive sur mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat temps réel – Connexion</title>
+  <!-- Icône vide : évite une requête /favicon.ico qui renverrait une erreur 404 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="page-auth">
+
+  <main class="carte-auth">
+    <h1>💬 Chat temps réel</h1>
+
+    <!-- Les deux onglets : le JavaScript affiche l'un ou l'autre formulaire -->
+    <div class="onglets">
+      <button type="button" class="onglet actif" data-cible="form-connexion">Connexion</button>
+      <button type="button" class="onglet" data-cible="form-inscription">Inscription</button>
+    </div>
+
+    <!-- Zone d'affichage des erreurs / succès (cachée au départ) -->
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <!-- ===== Formulaire de CONNEXION ===== -->
+    <form id="form-connexion" class="formulaire">
+      <label for="connexion-nom">Nom d'utilisateur</label>
+      <input id="connexion-nom" type="text" required maxlength="30"
+             autocomplete="username">
+
+      <label for="connexion-mdp">Mot de passe</label>
+      <input id="connexion-mdp" type="password" required maxlength="72"
+             autocomplete="current-password">
+
+      <button type="submit" class="bouton">Se connecter</button>
+    </form>
+
+    <!-- ===== Formulaire d'INSCRIPTION ===== -->
+    <form id="form-inscription" class="formulaire" hidden>
+      <label for="inscription-nom">Nom d'utilisateur</label>
+      <!-- pattern : mêmes règles que le serveur (lettres, chiffres, _) -->
+      <input id="inscription-nom" type="text" required minlength="3" maxlength="30"
+             pattern="[A-Za-z0-9_]+" autocomplete="username"
+             title="3 à 30 caractères : lettres, chiffres ou _">
+      <small>3 à 30 caractères : lettres, chiffres ou _</small>
+
+      <label for="inscription-mdp">Mot de passe</label>
+      <input id="inscription-mdp" type="password" required minlength="6" maxlength="72"
+             autocomplete="new-password">
+      <small>6 caractères minimum</small>
+
+      <button type="submit" class="bouton">Créer mon compte</button>
+    </form>
+  </main>
+
+  <!-- Le script est placé en fin de page : le HTML est déjà chargé quand il s'exécute -->
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

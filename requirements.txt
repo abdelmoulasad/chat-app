@@ -1,0 +1,16 @@
+# Serveur web et framework
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+
+# Base de donnees (psycopg2-binary = pilote PostgreSQL pour la production)
+sqlalchemy==2.1.10
+psycopg2-binary>=2.9.10,<3
+
+# Configuration, securite
+pydantic-settings==2.16.4
+bcrypt==5.1.0
+pyjwt==2.15.1
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0

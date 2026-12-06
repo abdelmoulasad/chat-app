@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat temps réel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ========== COLONNE DE GAUCHE : profil, salons, utilisateurs ========== -->
+    <aside class="sidebar">
+      <div class="profil">
+        <div>
+          <strong id="nom-utilisateur"></strong>
+          <small>connecté</small>
+        </div>
+        <button id="bouton-deconnexion" type="button" class="bouton secondaire">Déconnexion</button>
+      </div>
+
+      <section class="bloc">
+        <h2>Salons</h2>
+        <ul id="liste-salons" class="liste"></ul>
+
+        <!-- Création d'un salon -->
+        <form id="form-salon" class="form-salon" autocomplete="off">
+          <input id="champ-salon" type="text" maxlength="50" required
+                 placeholder="Nouveau salon" aria-label="Nom du nouveau salon">
+          <button type="submit" class="bouton" aria-label="Créer le salon">+</button>
+        </form>
+      </section>
+
+      <section class="bloc">
+        <h2>En ligne (<span id="compteur">0</span>)</h2>
+        <ul id="liste-utilisateurs" class="liste"></ul>
+      </section>
+    </aside>
+
+    <!-- Fond sombre derrière le menu sur mobile -->
+    <div id="voile" class="voile"></div>
+
+    <!-- ========== ZONE PRINCIPALE : messages ========== -->
+    <main class="principal">
+      <header class="entete-salon">
+        <button id="bouton-menu" type="button" class="bouton-menu" aria-label="Ouvrir le menu">☰</button>
+        <h1 id="titre-salon">Chat</h1>
+        <span id="statut" class="statut"></span>
+      </header>
+
+      <p id="erreur" class="bandeau-erreur" role="alert" hidden></p>
+
+      <!-- role="log" : les lecteurs d'écran annoncent les nouveaux messages -->
+      <div id="messages" class="messages" role="log"></div>
+
+      <!-- Indicateur "X est en train d'écrire..." -->
+      <p id="indicateur-ecriture" class="ecriture"></p>
+
+      <form id="form-message" class="form-message" autocomplete="off">
+        <input id="champ-message" type="text" maxlength="1000"
+               placeholder="Écris un message..." aria-label="Message" disabled>
+        <button id="bouton-envoyer" type="submit" class="bouton" disabled>Envoyer</button>
+      </form>
+    </main>
+
+  </div>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>

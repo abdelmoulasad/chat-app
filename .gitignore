@@ -1,0 +1,18 @@
+# Secrets : ne jamais les envoyer sur GitHub
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bases de donnees locales
+*.db
+
+# Editeurs / systeme
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
